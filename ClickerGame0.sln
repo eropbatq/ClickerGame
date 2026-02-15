@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36915.13 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ClickerGame0", "ClickerGame0\ClickerGame0.csproj", "{DA506970-3C5A-45B0-88D6-7DB9F05C5627}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DA506970-3C5A-45B0-88D6-7DB9F05C5627}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DA506970-3C5A-45B0-88D6-7DB9F05C5627}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DA506970-3C5A-45B0-88D6-7DB9F05C5627}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DA506970-3C5A-45B0-88D6-7DB9F05C5627}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {B4BA9559-05F3-487D-98D3-89E68BC02EA1}
+	EndGlobalSection
+EndGlobal
