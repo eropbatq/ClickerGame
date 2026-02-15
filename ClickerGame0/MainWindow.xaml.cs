@@ -12,6 +12,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
+using System.Timers;
 
 namespace ClickerGame0
 {
@@ -20,31 +21,62 @@ namespace ClickerGame0
     /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow()
-        {
-            InitializeComponent();
-             }
+
+        private int _clicks = 0;
+
 
         private bool _boostActive = false;
         private int _boostMultiplier = 1;
-        private System.Timers.Timer _autoClickTimer;
+        private Timer _boostTimer; 
 
-        // Изменяем обработчик клика с учётом бустера
+
+        private Timer _autoClickTimer;
+
+        public MainWindow()
+        {
+            InitializeComponent();
+        }
+
+
         private void ClickButton_Click(object sender, RoutedEventArgs e)
         {
             _clicks += _boostMultiplier;
             CounterText.Text = $"Кликов: {_clicks}";
         }
 
+        // Смена цвета фона (кастомизация)
+        private void CustomizeButton_Click(object sender, RoutedEventArgs e)
+        {
+            Random rand = new Random();
+            this.Background = new SolidColorBrush(Color.FromRgb((byte)rand.Next(256), (byte)rand.Next(256), (byte)rand.Next(256)));
+        }
+
+        // Бустер усиления
         private void BoostButton_Click(object sender, RoutedEventArgs e)
         {
-            if (_clicks >= 10)
+            if (_clicks >= 10 && !_boostActive)
             {
                 _clicks -= 10;
                 _boostActive = true;
                 _boostMultiplier = 2;
-                BoostStatus.Text = "Усиление активно!";
+                BoostStatus.Text = "Усиление активно (10 сек)";
                 CounterText.Text = $"Кликов: {_clicks}";
+
+                _boostTimer = new Timer(10000);
+                _boostTimer.Elapsed += (s, args) =>
+                {
+
+                    Application.Current.Dispatcher.Invoke(() =>
+                    {
+                        _boostActive = false;
+                        _boostMultiplier = 1;
+                        BoostStatus.Text = "";
+                    });
+                    _boostTimer.Stop();
+                    _boostTimer.Dispose();
+                };
+                _boostTimer.AutoReset = false;
+                _boostTimer.Start();
             }
         }
 
@@ -54,10 +86,11 @@ namespace ClickerGame0
             {
                 _clicks -= 20;
                 CounterText.Text = $"Кликов: {_clicks}";
-                _autoClickTimer = new System.Timers.Timer(1000);
+
+                _autoClickTimer = new Timer(1000); 
                 _autoClickTimer.Elapsed += (s, args) =>
                 {
-                    // Добавляем клик каждую секунду в UI поток
+
                     Application.Current.Dispatcher.Invoke(() =>
                     {
                         _clicks += _boostMultiplier;
@@ -67,7 +100,14 @@ namespace ClickerGame0
                 _autoClickTimer.Start();
             }
         }
-    }
+
+
+        private void Window_Closed(object sender, EventArgs e)
+        {
+            _boostTimer?.Stop();
+            _autoClickTimer?.Stop();
+        }
     }
 }
+
 
